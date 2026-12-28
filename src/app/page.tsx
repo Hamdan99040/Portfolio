@@ -13,9 +13,10 @@ const skills = [
 ];
 
 const projects = [
-  { type: 'QA / DATA', title: 'Transparent California & Nevada', description: 'Supported quality assurance for public salary and pension data platforms, including bulk uploads, search and record request workflows.', tools: ['Postman','Cypress','Playwright','k6','SQL'], details: 'Validated high-volume data, API responses, UI behavior and access controls. Documented issues and retested fixes. Performed load and performance testing with k6.', mark: '01', icon: '▤' },
-  { type: 'FULL-STACK / CAPSTONE', title: 'OCEAN Personality Test', description: 'Bachelor’s capstone: a web application that collects questionnaire responses and presents Big Five personality results.', tools: ['React','Node.js','Express','REST APIs','MongoDB'], details: 'Main programming contributions included question and results sections, backend REST integration and scoring logic for reverse-coded questions. Tested data entry, scoring and presentation. Awarded A+ as a team project.', mark: '02', icon: '◉' },
-  { type: 'QA / WEB', title: 'HostelLink', description: 'Part-time software QA on authentication, bookings, data synchronization and connected API workflows.', tools: ['Postman','REST APIs','SQL','Regression testing'], details: 'Tested response schemas and web application flows, identified mismatches and validated fixes. Focused on consistent data and reliable user interactions.', mark: '03', icon: '⌘' },
+  { type: 'PROFESSIONAL SQA / DATA', title: 'Transparent California & Nevada', description: 'Professional Software Quality Assurance on public-sector salary and pension data platforms, including bulk uploads, search and record request workflows.', tools: ['Postman','Cypress','Playwright','k6','SQL'], details: 'Validated high-volume data, API responses, UI behavior and access controls. Documented issues and retested fixes. Performed load and performance testing with k6.', website: 'https://transparentcalifornia.com/', websiteLabel: 'Visit Transparent California', mark: '01', icon: '▤' },
+  { type: 'PROFESSIONAL SQA / SAAS', title: 'PostChart', description: 'Professional Software Quality Assurance work on a social media scheduling and management SaaS platform.', tools: ['Software quality assurance','Web application testing'], details: 'PostChart supports bulk Facebook post scheduling, content management, overlap detection, analytics and team collaboration. My contribution to the project was software quality assurance.', website: 'https://www.postchart.com/', websiteLabel: 'Visit PostChart', mark: '02', icon: '▦' },
+  { type: 'PROFESSIONAL SQA / WEB', title: 'HostelLink', description: 'Part-time software QA on a student accommodation platform, including authentication, bookings, data synchronization and connected API workflows.', tools: ['Postman','REST APIs','SQL','Regression testing'], details: 'Tested response schemas and web application flows, identified mismatches and validated fixes. Focused on consistent data and reliable user interactions.', website: 'https://www.hostellink.live/', websiteLabel: 'Visit HostelLink', mark: '03', icon: '⌘' },
+  { type: 'FULL-STACK / CAPSTONE', title: 'OCEAN Personality Test', description: 'Bachelor’s capstone: a web application that collects questionnaire responses and presents Big Five personality results.', tools: ['React','Node.js','Express','REST APIs','MongoDB'], details: 'Main programming contributions included question and results sections, backend REST integration and scoring logic for reverse-coded questions. Tested data entry, scoring and presentation. Awarded A+ as a team project.', mark: '04', icon: '◉' },
 ];
 
 const experience = [
@@ -73,11 +74,12 @@ export default function Home() {
                 <div className="pv-work-body">
                   <p>{p.description}</p><p>{p.details}</p>
                   <div className="pv-tags">{p.tools.map(t=><span key={t}>{t}</span>)}</div>
+                  {p.website && <a className="pv-text-link" href={p.website} target="_blank" rel="noopener noreferrer">{p.websiteLabel} <span aria-hidden="true">↗</span></a>}
                 </div>
               </details>
             ))}
           </div>
-          <div className="pv-work-footer"><p className="pv-note">Select any project to read its case study. On desktop, hover for a preview.</p><a className="pv-button pv-secondary" href="https://github.com/Hamdan99040" target="_blank" rel="noopener noreferrer">More work on GitHub ↗</a></div>
+          <div className="pv-work-footer"><p className="pv-note">Select any project to read its case study and visit its live website where available. On desktop, hover for a preview.</p><a className="pv-button pv-secondary" href="https://github.com/Hamdan99040" target="_blank" rel="noopener noreferrer">More work on GitHub ↗</a></div>
         </section>
         <section id="lab" className="pv-section pv-wrap pv-lab">
           <p className="pv-eyebrow">02 / QA ENGINEERING LAB</p><h2>Quality, demonstrated.</h2>
