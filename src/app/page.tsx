@@ -30,7 +30,7 @@ export default function Home() {
       <a className="skip-link" href="#content">Skip to content</a>
       <header className="pv-header">
         <a className="pv-brand" href="#home" aria-label="Hamdan Yaseen home"><span>HY<span className="pv-accent">.</span></span><small>HAMDAN YASEEN</small></a>
-        <nav aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+        <nav aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Work</a><a href="#lab">QA Lab</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
         <a className="pv-header-cv" href="/hamdan-yaseen-cv.pdf" download>Download CV ↗</a>
       </header>
       <div id="content">
@@ -56,19 +56,49 @@ export default function Home() {
         </section>
         <section id="projects" className="pv-section pv-wrap">
           <p className="pv-eyebrow">01 / SELECTED WORK</p><h2>Work that demonstrates how I think.</h2><p className="pv-section-lead">Practical projects across software engineering, QA automation, APIs and data validation.</p>
-          <div className="pv-projects">{projects.map(p => <article className="pv-card" key={p.title}><div className="pv-project-visual" aria-hidden="true"><span>{p.mark}</span><b>{p.icon}</b><i>CASE STUDY</i></div><div className="pv-card-body"><p className="pv-eyebrow">{p.type}</p><h3>{p.title}</h3><p>{p.description}</p><div className="pv-tags">{p.tools.map(t=><span key={t}>{t}</span>)}</div><details><summary>View case study</summary><p>{p.details}</p></details></div></article>)}</div>
+          <div className="pv-work-list" aria-label="Selected portfolio projects">
+            {projects.map(p => (
+              <details className="pv-work-item" key={p.title}>
+                <summary className="pv-work-summary">
+                  <span className="pv-work-index">{p.mark}</span>
+                  <span className="pv-work-title">{p.title}</span>
+                  <span className="pv-work-kind">{p.type}</span>
+                  <span className="pv-work-arrow" aria-hidden="true">↗</span>
+                  <span className="pv-work-preview" aria-hidden="true">
+                    <span className="pv-preview-top"><span>HY / FIELD NOTES</span><span>{p.mark}</span></span>
+                    <span className="pv-preview-art"><span>{p.icon}</span><span className="pv-preview-grid"/></span>
+                    <span className="pv-preview-bottom"><strong>{p.type}</strong><span>PROJECT CONCEPT</span></span>
+                  </span>
+                </summary>
+                <div className="pv-work-body">
+                  <p>{p.description}</p><p>{p.details}</p>
+                  <div className="pv-tags">{p.tools.map(t=><span key={t}>{t}</span>)}</div>
+                </div>
+              </details>
+            ))}
+          </div>
+          <div className="pv-work-footer"><p className="pv-note">Select any project to read its case study. On desktop, hover for a preview.</p><a className="pv-button pv-secondary" href="https://github.com/Hamdan99040" target="_blank" rel="noopener noreferrer">More work on GitHub ↗</a></div>
+        </section>
+        <section id="lab" className="pv-section pv-wrap pv-lab">
+          <p className="pv-eyebrow">02 / QA ENGINEERING LAB</p><h2>Quality, demonstrated.</h2>
+          <p className="pv-section-lead">Practical testing examples that explain how I approach reliable software. These are illustrative scenarios, not client records or measured production results.</p>
+          <div className="pv-lab-grid">
+            <details className="pv-lab-item"><summary><span className="pv-lab-index">01 / UI</span><strong>UI automation</strong><span>Playwright · Cypress</span><span className="pv-lab-action">Explore test scenario ↗</span></summary><div className="pv-lab-content"><p><strong>Scenario:</strong> Valid sign-in opens the dashboard.</p><dl><dt>Given</dt><dd>A registered demo user</dd><dt>When</dt><dd>Valid credentials are submitted</dd><dt>Then</dt><dd>The dashboard is visible and the session is active</dd></dl><p>Also test invalid credentials, expired sessions and keyboard navigation.</p></div></details>
+            <details className="pv-lab-item"><summary><span className="pv-lab-index">02 / API</span><strong>API validation</strong><span>Postman · REST · SQL</span><span className="pv-lab-action">Review response checks ↗</span></summary><div className="pv-lab-content"><p><strong>Scenario:</strong> A filtered records endpoint returns matching records.</p><dl><dt>Given</dt><dd>A dataset with known test records</dd><dt>When</dt><dd>A valid filter and pagination are requested</dd><dt>Then</dt><dd>Status, schema, values and returned record count match expectations</dd></dl><p>Include empty results, invalid parameters and unauthorized requests.</p></div></details>
+            <details className="pv-lab-item"><summary><span className="pv-lab-index">03 / LOAD</span><strong>Performance testing</strong><span>Grafana k6</span><span className="pv-lab-action">See load-test approach ↗</span></summary><div className="pv-lab-content"><p><strong>Scenario:</strong> A public data endpoint handles rising traffic.</p><dl><dt>Given</dt><dd>An authorized test environment and baseline</dd><dt>When</dt><dd>Concurrent virtual users query a representative set of records</dd><dt>Then</dt><dd>Compare response duration percentiles, error rate and throughput to agreed targets</dd></dl><p>Use measured results before making performance claims.</p></div></details>
+          </div>
         </section>
         <section id="experience" className="pv-section pv-wrap">
-          <p className="pv-eyebrow">02 / EXPERIENCE</p><h2>Professional journey.</h2><div className="pv-timeline">{experience.map(e=><article key={e.company}><p className="pv-date">{e.date}</p><div><h3>{e.role}</h3><p className="pv-company">{e.company}</p><p>{e.desc}</p></div></article>)}</div>
+          <p className="pv-eyebrow">03 / EXPERIENCE</p><h2>Professional journey.</h2><div className="pv-timeline">{experience.map(e=><article key={e.company}><p className="pv-date">{e.date}</p><div><h3>{e.role}</h3><p className="pv-company">{e.company}</p><p>{e.desc}</p></div></article>)}</div>
         </section>
         <section id="skills" className="pv-section pv-wrap">
-          <p className="pv-eyebrow">03 / TOOLKIT</p><h2>Skills grounded in real work.</h2><div className="pv-skill-grid">{skills.map(s=><article key={s.title} className="pv-card pv-card-body"><h3>{s.title}</h3><div className="pv-tags">{s.tags.map(t=><span key={t}>{t}</span>)}</div></article>)}</div>
+          <p className="pv-eyebrow">04 / TOOLKIT</p><h2>Skills grounded in real work.</h2><div className="pv-skill-grid">{skills.map(s=><article key={s.title} className="pv-card pv-card-body"><h3>{s.title}</h3><div className="pv-tags">{s.tags.map(t=><span key={t}>{t}</span>)}</div></article>)}</div>
         </section>
         <section id="education" className="pv-section pv-wrap">
-          <p className="pv-eyebrow">04 / EDUCATION</p><h2>Academic foundation.</h2><div className="pv-card pv-education"><div><h3>BS Computer Science</h3><p className="pv-company">University of Okara · 2020 – August 2024</p><p>CGPA 3.16 / 4.00 · Final year capstone: OCEAN Personality Test (A+).</p></div><p className="pv-note">Academic documents can be shared privately on request.</p></div>
+          <p className="pv-eyebrow">05 / EDUCATION</p><h2>Academic foundation.</h2><div className="pv-card pv-education"><div><h3>BS Computer Science</h3><p className="pv-company">University of Okara · 2020 – August 2024</p><p>CGPA 3.16 / 4.00 · Final year capstone: OCEAN Personality Test (A+).</p></div><p className="pv-note">Academic documents can be shared privately on request.</p></div>
         </section>
         <section id="contact" className="pv-section pv-wrap pv-contact">
-          <p className="pv-eyebrow">05 / LET’S CONNECT</p><h2>Let’s build reliable software.</h2><p className="pv-section-lead">Open to QA, software testing and development roles. I am happy to discuss my work, share relevant evidence, and explore what your team needs.</p><div className="pv-actions"><a className="pv-button" href="mailto:hamdanyaseen99040@gmail.com">Email me ↗</a><a className="pv-button pv-secondary" href="https://www.linkedin.com/in/hamdan-yaseen-27b7b2258/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a className="pv-button pv-secondary" href="https://github.com/Hamdan99040" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+          <p className="pv-eyebrow">06 / LET’S CONNECT</p><h2>Let’s build reliable software.</h2><p className="pv-section-lead">Open to QA, software testing and development roles. I am happy to discuss my work, share relevant evidence, and explore what your team needs.</p><div className="pv-actions"><a className="pv-button" href="mailto:hamdanyaseen99040@gmail.com">Email me ↗</a><a className="pv-button pv-secondary" href="https://www.linkedin.com/in/hamdan-yaseen-27b7b2258/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a className="pv-button pv-secondary" href="https://github.com/Hamdan99040" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
           <a className="pv-text-link" href="/hamdan-yaseen-cv.pdf" download>Download my current QA CV (PDF) ↗</a>
         </section>
       </div>
