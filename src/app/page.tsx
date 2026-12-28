@@ -1,9 +1,58 @@
 import Image from 'next/image';
 import type { Metadata } from 'next';
+import { profileName, profileTitle, profileDescription, profileLinks, socialImage, siteUrl } from './site-info';
 
 export const metadata: Metadata = {
-  title: 'Muhammad Hamdan Yaseen | Software QA & Full-Stack Developer',
-  description: 'Software quality assurance and full-stack web development portfolio. Practical experience in web, API, database and automation testing; React and Node.js.',
+  title: profileTitle,
+  description: profileDescription,
+  alternates: { canonical: siteUrl },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
+  openGraph: {
+    title: profileTitle,
+    description: profileDescription,
+    url: siteUrl,
+    siteName: 'Hamdan Yaseen — Software QA Portfolio',
+    type: 'website',
+    locale: 'en_US',
+    images: [{ url: socialImage, width: 1024, height: 1024, alt: profileName }],
+  },
+  twitter: { card: 'summary', title: profileTitle, description: profileDescription, images: [socialImage] },
+};
+
+const profileGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': siteUrl + '#profile',
+      url: siteUrl,
+      name: profileTitle,
+      description: profileDescription,
+      mainEntity: { '@id': siteUrl + '#person' },
+      isPartOf: { '@id': siteUrl + '#website' },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': siteUrl + '#website',
+      url: siteUrl,
+      name: 'Hamdan Yaseen — Software QA Portfolio',
+      publisher: { '@id': siteUrl + '#person' },
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'Person',
+      '@id': siteUrl + '#person',
+      name: profileName,
+      alternateName: 'Hamdan Yaseen',
+      url: siteUrl,
+      image: socialImage,
+      jobTitle: 'Software Quality Assurance Engineer',
+      description: profileDescription,
+      sameAs: profileLinks,
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Okara' },
+      knowsAbout: ['Software quality assurance', 'Web application testing', 'REST API testing', 'Test automation', 'Performance testing', 'Data validation', 'Playwright', 'Cypress', 'Postman', 'Grafana k6', 'SQL', 'React', 'Node.js'],
+    },
+  ],
 };
 
 const skills = [
@@ -28,6 +77,7 @@ const experience = [
 export default function Home() {
   return (
     <main className="portfolio-v2" id="home">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileGraph).replace(/</g, '\\u003c') }} />
       <a className="skip-link" href="#content">Skip to content</a>
       <header className="pv-header">
         <a className="pv-brand" href="#home" aria-label="Hamdan Yaseen home"><span>HY<span className="pv-accent">.</span></span><small>HAMDAN YASEEN</small></a>
@@ -38,8 +88,8 @@ export default function Home() {
         <section className="pv-hero pv-wrap" aria-label="Introduction">
           <div>
             <p className="pv-eyebrow"><span className="pv-dot"/> AVAILABLE FOR GLOBAL OPPORTUNITIES</p>
-            <h1>Software that works.<br/><span className="pv-gradient">Quality you can trust.</span></h1>
-            <p className="pv-name">Muhammad Hamdan Yaseen</p>
+            <h1>Hamdan Yaseen<br/><span className="pv-gradient">Software QA Engineer.</span></h1>
+            <p className="pv-name">Muhammad Hamdan Yaseen · Full-stack developer</p>
             <p className="pv-lead">Software QA engineer and full-stack developer. I build reliable web applications and test them through real-world user journeys, API validation, and data checks.</p>
             <div className="pv-actions"><a href="#projects" className="pv-button">Explore my work <span aria-hidden="true">↗</span></a><a className="pv-button pv-secondary" href="mailto:hamdanyaseen99040@gmail.com?subject=Portfolio%20inquiry">Get in touch</a></div>
             <p className="pv-note">Okara, Punjab, Pakistan · Open to relocation and remote opportunities</p>
