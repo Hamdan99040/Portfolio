@@ -41,7 +41,7 @@ export default function Home() {
             <h1>Software that works.<br/><span className="pv-gradient">Quality you can trust.</span></h1>
             <p className="pv-name">Muhammad Hamdan Yaseen</p>
             <p className="pv-lead">Software QA engineer and full-stack developer. I build reliable web applications and test them through real-world user journeys, API validation, and data checks.</p>
-            <div className="pv-actions"><a href="#projects" className="pv-button">Explore my work <span aria-hidden="true">↗</span></a><a className="pv-button pv-secondary" href="mailto:hamdanyaseen99040@gmail.com">Get in touch</a></div>
+            <div className="pv-actions"><a href="#projects" className="pv-button">Explore my work <span aria-hidden="true">↗</span></a><a className="pv-button pv-secondary" href="mailto:hamdanyaseen99040@gmail.com?subject=Portfolio%20inquiry">Get in touch</a></div>
             <p className="pv-note">Okara, Punjab, Pakistan · Open to relocation and remote opportunities</p>
           </div>
           <div className="pv-portrait">
@@ -100,7 +100,8 @@ export default function Home() {
           <p className="pv-eyebrow">05 / EDUCATION</p><h2>Academic foundation.</h2><div className="pv-card pv-education"><div><h3>BS Computer Science</h3><p className="pv-company">University of Okara · 2020 – August 2024</p><p>CGPA 3.16 / 4.00 · Final year capstone: OCEAN Personality Test (A+).</p></div><p className="pv-note">Academic documents can be shared privately on request.</p></div>
         </section>
         <section id="contact" className="pv-section pv-wrap pv-contact">
-          <p className="pv-eyebrow">06 / LET’S CONNECT</p><h2>Let’s build reliable software.</h2><p className="pv-section-lead">Open to QA, software testing and development roles. I am happy to discuss my work, share relevant evidence, and explore what your team needs.</p><div className="pv-actions"><a className="pv-button" href="mailto:hamdanyaseen99040@gmail.com">Email me ↗</a><a className="pv-button pv-secondary" href="https://www.linkedin.com/in/hamdan-yaseen-27b7b2258/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a className="pv-button pv-secondary" href="https://github.com/Hamdan99040" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+          <p className="pv-eyebrow">06 / LET’S CONNECT</p><h2>Let’s build reliable software.</h2><p className="pv-section-lead">Open to QA, software testing and development roles, project collaborations and technical inquiries. Contact me directly by email to discuss your requirements.</p><div className="pv-actions"><a className="pv-button" href="mailto:hamdanyaseen99040@gmail.com?subject=Project%20or%20professional%20inquiry">Email for projects &amp; inquiries ↗</a><a className="pv-button pv-secondary" href="https://www.linkedin.com/in/hamdan-yaseen-27b7b2258/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a className="pv-button pv-secondary" href="https://github.com/Hamdan99040" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+          <p className="pv-note">Direct email: <a className="pv-text-link" href="mailto:hamdanyaseen99040@gmail.com">hamdanyaseen99040@gmail.com</a></p>
           <a className="pv-text-link" href="/hamdan-yaseen-cv.pdf" download>Download my current QA CV (PDF) ↗</a>
         </section>
       </div>
