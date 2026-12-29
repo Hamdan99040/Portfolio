@@ -118,3 +118,45 @@
 @media(max-width:895px){.pv-work-summary{grid-template-columns:34px minmax(0,1fr) 42px;gap:12px;padding:25px 0}.pv-work-kind{grid-area:2/2;font-size:10px}.pv-work-arrow{grid-area:1/3/span 2/4;width:40px}.pv-work-body{padding:0 10px 22px 46px}}
 @media(max-width:720px){.pv-header nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:5px 15px;overflow:visible}.pv-header nav a{min-height:34px;display:inline-flex;align-items:center}.pv-work-footer{align-items:flex-start;flex-direction:column}.pv-lab-grid{grid-template-columns:1fr;gap:12px}.pv-lab-item summary{padding:20px}.pv-work-title{font-size:26px}.pv-work-summary{padding:20px 0}.pv-work-preview{display:none!important}}
 @media(prefers-reduced-motion:reduce){.pv-work-summary,.pv-work-preview,.pv-work-arrow,.pv-lab-item{transition:none!important;transform:none!important}}
+
+
+/* Motion polish: restrained, CSS-only and optional for reduced-motion users. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pv-enter {
+    from { opacity: .86; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pv-reveal {
+    from { opacity: .88; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pv-detail-enter {
+    from { opacity: .84; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .pv-hero > div:first-child { animation: pv-enter .48s cubic-bezier(.22,.7,.3,1) both; }
+  .pv-portrait { animation: pv-enter .52s cubic-bezier(.22,.7,.3,1) both; }
+  .pv-work-item[open] .pv-work-body,
+  .pv-lab-item[open] .pv-lab-content { animation: pv-detail-enter .24s ease-out both; }
+  .pv-header nav a { transition: color .18s ease; }
+  .pv-button { transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+  .pv-work-title, .pv-work-kind { transition: color .2s ease, opacity .2s ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .pv-work-summary:not(:hover):not(:focus-visible) .pv-work-preview { transition-duration: .16s; }
+    .pv-work-summary:hover .pv-work-arrow { background: #e9ba3d; color: #202329; }
+    .pv-lab-item { transition: border-color .2s ease, box-shadow .2s ease; }
+    .pv-lab-item:hover, .pv-lab-item:focus-within { border-color: #c5a552; box-shadow: 0 8px 24px #22232912; }
+  }
+  /* Scroll-driven enhancement is opt-in; unsupported browsers show all text normally. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) and (overflow: clip) {
+    .portfolio-v2 { overflow: clip; }
+    .pv-section > .pv-eyebrow, .pv-section > h2 {
+      animation: pv-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    /* Deep links and keyboard focus never depend on scroll progress. */
+    .pv-section:target > .pv-eyebrow, .pv-section:target > h2,
+    .pv-section:focus-within > .pv-eyebrow, .pv-section:focus-within > h2 { animation: none; }
+  }
+}
